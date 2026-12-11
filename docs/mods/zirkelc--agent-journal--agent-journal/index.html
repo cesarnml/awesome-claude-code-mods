@@ -15,7 +15,7 @@
 <p class="byline">A Claude Code mod in <a href="https://github.com/zirkelc/agent-journal">zirkelc/agent-journal</a></p>
 <p class="lede">A journal written by your agent, autonomously. One small markdown file per milestone, written as the work happens, in a format built to be scanned with grep and ls.</p>
 
-<section class="summary" aria-label="Scan summary"><p class="summary-line">agent-journal reaches L2 (writes or runs) and passed <code>claude plugin validate</code>.</p><ul><li>Events hooked: 16</li><li>API methods referenced: 26</li><li>Access from classified calls: L2, writes or runs: runs processes, drives Claude, writes the prompt box, reads files, reads env vars, reads the transcript, reads mod state, persists state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
+<section class="summary" aria-label="Scan summary"><p class="summary-line">agent-journal reaches L2 (writes or runs) and passed <code>claude plugin validate</code>.</p><ul><li>Events hooked: 15</li><li>API methods referenced: 26</li><li>Access from classified calls: L2, writes or runs: runs processes, drives Claude, writes the prompt box, reads files, reads env vars, reads the transcript, reads mod state, persists state, draws</li><li>Reads mod state: the scan does not record whose state, so this does not show that it reads another mod’s values</li><li>Static scan, not a runtime test</li></ul></section>
 <p class="install">To install it, open the repository and follow the author’s setup instructions. Mods need Claude Code 2.1.287 or later.</p>
 <div class="facts"><div><h2>Access</h2><span class="level">L2 Writes or runs</span><span class="track" aria-label="Reach level 2: Writes or runs"><i class="on l2"></i><i class="on l2"></i><i class="on l2"></i><i class=""></i></span><span class="labels">runs processes, drives Claude, writes the prompt box, reads files, reads env vars, reads the transcript, reads mod state, persists state, draws</span></div>
 <div><h2>Validation</h2><span class="status">Passed</span></div></div>
@@ -24,13 +24,13 @@
 <dl>
 
     <dt>Observed events</dt><dd>the system prompt, compaction, every prompt, /&quot;^mcp__agent-journal__write$&quot;/ calls, /&quot;^mcp__agent-journal__(list|read)$&quot;/ calls, Write calls</dd>
-    <dt>Hooks</dt><dd><code>session.start, prompt.context, session.compact, prompt.submit, turn.start, agent.offer {agent=agent-journal:search}, tool.describe {tool=/&quot;^mcp__agent-journal__(list|read|write)$&quot;/}, tool.call {tool=/&quot;^mcp__agent-journal__write$&quot;/}, tool.call {tool=/&quot;^mcp__agent-journal__(list|read)$&quot;/}, ui.render {component=ToolUse}, ui.render {component=ToolResult}, command.run {command=agent-journal}, turn.complete, tool.call {tool=Write}, session.end, ui.press, ui.input, ui.close, ui.scroll {component=Pane, requestId=journal}, ui.render {component=Pane, requestId=journal}</code></dd>
+    <dt>Hooks</dt><dd><code>session.start, prompt.context, session.compact, prompt.submit, turn.start, agent.offer {agent=agent-journal:search}, tool.call {tool=/&quot;^mcp__agent-journal__write$&quot;/}, tool.call {tool=/&quot;^mcp__agent-journal__(list|read)$&quot;/}, ui.render {component=ToolUse}, ui.render {component=ToolResult}, command.run {command=agent-journal}, turn.complete, tool.call {tool=Write}, session.end, ui.press, ui.input, ui.close, ui.scroll {component=Pane, requestId=journal}, ui.render {component=Pane, requestId=journal}</code></dd>
     <dt>API calls</dt><dd><code>$.agent.list, $.agent.register, $.agent.spawn, $.clock.after, $.command.register, $.env.get, $.fs.stat, $.process.run, $.prompt.fill, $.session.append, $.session.cwd, $.session.id, $.session.messages, $.session.model, $.session.repo, $.state.get, $.state.set, $.store.get, $.store.set, $.tool.check, $.tool.register, $.ui.close, $.ui.invalidate, $.ui.open, $.ui.resolve, $.ui.toast</code></dd>
 
     <dt>Validation</dt><dd>Passed</dd>
 
 
-    <dt>Scanned revision</dt><dd><a href="https://github.com/zirkelc/agent-journal/tree/a48538c3f8826e445c3b096dd30c72c769c47bc5"><code>a48538c3f882</code></a></dd>
+    <dt>Scanned revision</dt><dd><a href="https://github.com/zirkelc/agent-journal/tree/1fea009f67dd5f978fd4583249a24cb257e6fe43"><code>1fea009f67dd</code></a></dd>
     </dl>
 <p class="note">These are the hooks and API calls reported by <code>claude plugin validate</code>. Access levels describe the widest reach of those calls and are not safety ratings. Validation is a static check, not a runtime test, and a passing result does not prove that a mod works or is safe. <a href="/access/">What a mod can access and how the scan works</a>.</p></section>
 
